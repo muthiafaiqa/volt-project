@@ -27,7 +27,7 @@ $isLoggedIn = isset($_SESSION['user_id']);
                 <div class="input-group p-2 rounded-pill shadow-lg align-items-center" 
                      style="background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px);">
                     <input type="text" id="searchInput" class="form-control border-0 bg-transparent text-white shadow-none ps-4" 
-                        placeholder="Cari nama kafe atau area kampus..." onkeyup="searchCafe()" style="height: 50px; color: white !important;">
+                        placeholder="Cari nama kafe..." onkeyup="searchCafe()" style="height: 50px; color: white !important;">
                     <button class="btn btn-warning rounded-pill px-5 fw-bold" onclick="searchCafe()" style="height: 45px; background-color: #ffb703; border: none;">Cari</button>
                 </div>
             </div>
@@ -87,7 +87,7 @@ $isLoggedIn = isset($_SESSION['user_id']);
                             
                             <button 
                                 class="btn btn-outline-primary w-100 rounded-pill py-2" 
-                                onclick="<?= $isLoggedIn ? 'showDetail(this)' : "alert('🔒 Ups! Login dulu yuk biar bisa liat detail lengkapnya.'); openModal('login')" ?>"
+                                onclick="<?= $isLoggedIn ? 'cekAkses(this)' : "alert('🔒 Ups! Login dulu yuk biar bisa liat detail lengkapnya.'); openModal('login')" ?>"
                                 data-id="<?= $row['id']; ?>"
                                 data-name="<?= $row['name']; ?>"
                                 data-address="<?= $row['address']; ?>"

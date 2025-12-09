@@ -1,46 +1,33 @@
 <?php
-// Panggil Model Review (Biar dia kenal siapa itu Review)
+// Panggil Model Review
 include_once 'models/review.php'; 
 include_once 'models/place.php';
 
 class PageController {
     
     public function home($conn) {
-        
-        //QUERY DASAR (Ambil Semua Data)
+    
         $sql = "SELECT * FROM places";
-        $conditions = []; // Penampung syarat filter
+        $conditions = [];
 
-        //(Kategori)
         if (isset($_GET['filter'])) {
             if ($_GET['filter'] == 'wifi') {
-                // Cari yang wifi-nya mengandung kata 'Mbps' atau rating tinggi
                 $conditions[] = "(wifi_rating LIKE '%Mbps%' OR wifi_rating = '5')";
             } 
             elseif ($_GET['filter'] == 'colokan') {
-                // Cari yang colokannya 'Banyak'
                 $conditions[] = "power_rating = 'Banyak'";
             }
         }
-
-        // Gabungkan Filter ke Query (Jika ada filter)
         if (!empty($conditions)) {
             $sql .= " WHERE " . implode(" AND ", $conditions);
         }
-
-        // 3. CEK SORTING (Trending)
         if (isset($_GET['sort']) && $_GET['sort'] == 'trending') {
-            // Urutkan dari ID Terbesar (Paling Baru) atau Rating Tertinggi
             $sql .= " ORDER BY id DESC"; 
         }
-
-        // 4. EKSEKUSI QUERY
         $places = mysqli_query($conn, $sql);
 
-        // 5. Ambil Data Review (Supaya tidak error di view)
         $reviews = Review::getAll($conn);
 
-        // 6. Tampilkan View
         include 'view/home.php';
     }
 
@@ -55,7 +42,6 @@ class PageController {
             return;
         }
 
-        // 2. Cek apakah ada request POST hapus
         if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['place_id'])) {
             $id = $_POST['place_id'];
 
@@ -64,6 +50,50 @@ class PageController {
                 echo "<script>alert('Tempat berhasil dihapus! 🗑️'); window.location.href='index.php';</script>";
             } else {
                 echo "<script>alert('Gagal menghapus tempat.'); window.location.href='index.php';</script>";
+            }
+        }
+    }
+    
+    public function storePlace($conn) {
+        // 1. Cek Login
+        if (!isset($_SESSION['user_id'])) {
+            echo "<script>alert('Anda harus login untuk menambah spot.'); window.location.href='index.php';</script>";
+            return;
+        }
+        
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            
+            // Ambil Data dari Form 
+            $nama = $_POST['nama_tempat'];
+            $alamat = $_POST['alamat'];
+            $wifi = $_POST['wifi'];
+            $colokan = $_POST['colokan'];
+            $deskripsi = $_POST['deskripsi'] ?? '';
+            $user_id = $_SESSION['user_id'];
+            
+            $fileName = 'default_cafe.jpg'; 
+            if (!empty($_FILES['foto']['name'])) {
+                $targetDir = "assets/gambar/"; 
+                
+                if (!file_exists($targetDir)) {
+                    mkdir($targetDir, 0777, true);
+                }
+                
+                $fileExtension = pathinfo($_FILES["foto"]["name"], PATHINFO_EXTENSION);
+                $fileName = time() . '_' . uniqid() . '.' . $fileExtension;
+                $targetFilePath = $targetDir . $fileName;
+
+                if (!move_uploaded_file($_FILES["foto"]["tmp_name"], $targetFilePath)) {
+                    echo "<script>alert('Gagal mengupload foto.'); window.location.href='index.php';</script>";
+                    return;
+                }
+            }
+
+            // 3. Panggil Model untuk Menyimpan Data
+            if (Place::create($conn, $nama, $alamat, $fileName, $wifi, $colokan, $deskripsi, $user_id)) {
+                echo "<script>alert('Spot berhasil ditambahkan! ✨'); window.location.href='index.php';</script>";
+            } else {
+                echo "<script>alert('Gagal menyimpan spot. Cek koneksi database atau nama kolom.'); window.location.href='index.php';</script>";
             }
         }
     }

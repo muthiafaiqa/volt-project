@@ -6,7 +6,7 @@
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
-                <form id="formAddSpot" method="POST" enctype="multipart/form-data">
+                <form id="formAddSpot" method="POST" action="index.php?page=place_store" enctype="multipart/form-data">
                     <div class="mb-3">
                         <label class="form-label fw-bold small text-uppercase text-muted">Nama Tempat</label>
                         <input type="text" id="newSpotName" name="nama_tempat" class="form-control" required>

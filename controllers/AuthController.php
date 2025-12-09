@@ -3,11 +3,7 @@
 include_once 'models/user.php';
 
 class AuthController {
-    
-    // 1. FUNGSI LOGIN
-    
     public function login($conn) {
-        // Cek apakah tombol login ditekan?
         if (isset($_POST['username'])) { // Kita cek datanya langsung
             $username = $_POST['username'];
             $password = $_POST['password'];
@@ -17,7 +13,7 @@ class AuthController {
 
             if ($user) {
                 //Simpan data di Session
-                $_SESSION['login'] = true; // Penanda sudah login
+                $_SESSION['login'] = true; 
                 $_SESSION['user_id'] = $user['id'];
                 $_SESSION['username'] = $user['username'];
                 $_SESSION['role'] = $user['role'];
@@ -36,19 +32,14 @@ class AuthController {
         }
     }
 
-    // 2. FUNGSI REGISTER (BARU DITAMBAHKAN)
+    // 2. FUNGSI REGISTER
     public function register($conn) {
-        // Cek apakah tombol register ditekan?
-        // (Sesuai name="register_btn" di form HTML kamu)
         if (isset($_POST['register_btn']) || $_SERVER['REQUEST_METHOD'] === 'POST') {
-            
-            // AMBIL DATA (Sesuai name di form HTML kamu: reg_...)
             $username = $_POST['reg_username'];
             $email    = $_POST['reg_email'];
             $password = $_POST['reg_password'];
-            $role     = 'user'; // Default role
+            $role     = 'user'; 
 
-            // 1. Cek dulu: Username/Email sudah ada belum?
             $cek = mysqli_query($conn, "SELECT * FROM users WHERE username = '$username' OR email = '$email'");
             
             if (mysqli_num_rows($cek) > 0) {
@@ -56,10 +47,9 @@ class AuthController {
                     alert('Username atau Email sudah terpakai! Ganti yang lain ya.');
                     window.location.href = 'index.php';
                 </script>";
-                return; // Stop disini
+                return; 
             }
 
-            // 2. Kalau aman, Simpan ke Database
             $query = "INSERT INTO users (username, email, password, role) 
                       VALUES ('$username', '$email', '$password', '$role')";
             
@@ -79,7 +69,7 @@ class AuthController {
 
     // 3. FUNGSI LOGOUT
     public function logout() {
-        session_destroy(); // Hapus semua sesi
+        session_destroy(); 
         setcookie('user_data', '', time() - 3600, "/");
         echo "<script>
             alert('Anda telah logout. Sampai jumpa! 👋'); 

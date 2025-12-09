@@ -1,51 +1,92 @@
 .dropdown-menu {
-    z-index: 1050 !important; /* Wajib tinggi biar gak ketutup */
-    border: none;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.15); /* Bayangan halus */
-    padding: 10px;
-    background-color: white;
-    margin-top: 10px; /* Jarak dikit dari tombolnya */
-    
-    /* Animasi Muncul */
-    animation: slideUpFade 0.3s ease forwards;
-    opacity: 0;
-    transform: translateY(10px);
+  display: none; 
+  position: absolute;
+  z-index: 1050 !important;
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  padding: 10px;
+  background-color: white;
+  margin-top: 10px;
+  min-width: 200px;
+  overflow: hidden;
+
+  /* Animasi */
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease,
+    display 0.3s ease allow-discrete;
 }
 
-/* 2. Item di dalam Dropdown (Linknya) */
+.dropdown-menu.show {
+  display: block !important; 
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu-end {
+  right: 0;
+  left: auto;
+}
+
 .dropdown-item {
-    border-radius: 10px;
-    padding: 10px 20px;
-    font-weight: 500;
-    color: #333;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    gap: 10px; /* Jarak antara ikon dan teks */
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-weight: 500;
+  font-size: 14px;
+  color: #333;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
-/* 3. Efek Pas Kursor Nempel (Hover) */
 .dropdown-item:hover {
-    background-color: #f3f4f6; /* Abu-abu muda */
-    color: #4F46E5;            /* Warna Ungu Volt */
-    transform: translateX(5px); /* Geser kanan dikit */
+  background-color: #f3f4f6;
+  color: #4f46e5;
+  transform: translateX(5px);
 }
 
-/* 4. Garis Pembatas (Divider) */
+.dropdown-item:active {
+  background-color: #e0e7ff;
+  transform: scale(0.98);
+}
+
+.dropdown-item:focus {
+  outline: none;
+  background-color: #f3f4f6;
+}
+
+.dropdown-item i,
+.dropdown-item svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
 .dropdown-divider {
-    border-top: 1px solid #eee;
-    margin: 8px 0;
+  border-top: 1px solid #eee;
+  margin: 8px 0;
 }
 
-/* 5. Definisi Animasi */
-@keyframes slideUpFade {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.dropdown-toggle::after {
+  content: "";
+  display: inline-block;
+  margin-left: 6px;
+  vertical-align: middle;
+  border-top: 4px solid;
+  border-right: 4px solid transparent;
+  border-left: 4px solid transparent;
+  transition: transform 0.2s ease;
+}
+
+.dropdown-toggle[aria-expanded="true"]::after {
+  transform: rotate(180deg);
 }
